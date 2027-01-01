@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>הניוזלטר השבועי</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Rubik Local"; font-weight: 700; font-display: block; src: url("assets/fonts/rubik-hebrew-700.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik Local"; font-weight: 800; font-display: block; src: url("assets/fonts/rubik-hebrew-800.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik Local"; font-weight: 700; font-display: block; src: url("assets/fonts/rubik-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Rubik Local"; font-weight: 800; font-display: block; src: url("assets/fonts/rubik-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --night:#001a45; --navy:#00307a; --blue:#0081e1; --yellow:#ffd23f; --white:#ffffff; }
+body { margin: 0; background: var(--night); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); font-family: "Rubik Local", sans-serif; }
+.clip, #day { position: absolute; inset: 0; }
+#day { background: var(--white); opacity: 0; }
+#gfx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+/* text column stays inside x 192-888, y 288-1248 (Reels/TikTok/Shorts safe area) */
+.hl { position: absolute; left: 90px; top: 262px; width: 900px; text-align: center; direction: rtl; color: var(--white); font-weight: 800; font-size: 150px; line-height: 1.12; opacity: 0; }
+.ln { display: block; white-space: nowrap; }
+.y { color: var(--yellow); }
+.b { color: var(--blue); }
+.light { color: var(--navy); }
+.num { font-size: 170px; line-height: 1; direction: ltr; font-variant-numeric: tabular-nums; }
+.sub { font-size: 62px; line-height: 1.16; }
+.kick { font-size: 46px; font-weight: 700; margin-bottom: 18px; }
+.prop { font-size: 82px; }
+#end { position: absolute; left: 110px; top: 600px; width: 860px; text-align: center; }
+#end img { width: 860px; display: block; margin: 0 auto; }
+#url { margin-top: 80px; font-size: 76px; font-weight: 700; color: var(--navy); direction: ltr; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="22">
+  <div id="stage" class="clip" data-start="0" data-duration="22" data-track-index="0">
+    <div id="day"></div>
+    <svg id="gfx" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="env-back"></g>
+      <g id="sheets"></g>
+      <g id="env-front"></g>
+      <g id="seal-wrap"></g>
+      <g id="timer"></g>
+    </svg>
+    <div class="hl" id="h1"><div class="ln">מה התחדש השבוע</div><div class="ln y">בחינוך?</div></div>
+    <div class="hl" id="h2"><div class="ln">אילו החלטות</div><div class="ln y">עומדות על הפרק?</div></div>
+    <div class="hl" id="h3"><div class="ln">ואיך הן ישפיעו</div><div class="ln y">על הילדים שלנו?</div></div>
+    <div class="hl light" id="h4"><div class="ln">ריכזנו עבורכם</div><div class="ln b">את כל מה</div><div class="ln b">שחשוב לדעת</div></div>
+    <div class="hl light" id="h5"><div class="ln">בניוזלטר השבועי</div><div class="ln b">של מובילי חינוך</div></div>
+    <div class="hl light" id="h6"><div class="ln">דקה וחצי של קריאה,</div><div class="ln b">ואתם בעניינים</div></div>
+    <div id="end"><img id="logo" src="assets/logo-full.png" alt="מובילי חינוך" /><div id="url">movileyhinuch.org.il</div></div>
+  </div>
+  <audio id="w1" src="assets/sfx/whoosh-short.mp3" data-start="3.1" data-duration="0.5" data-media-start="0.05" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="w2" src="assets/sfx/whoosh-short.mp3" data-start="6.05" data-duration="0.5" data-media-start="0.05" data-volume="0.2" data-track-index="2"></audio>
+  <audio id="day-s" src="assets/sfx/whoosh-cinematic.mp3" data-start="9.0" data-duration="3.4" data-media-start="1.95" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="d1" src="assets/sfx/click-soft.mp3" data-start="11.03" data-duration="0.3" data-media-start="0.06" data-volume="0.35" data-track-index="3"></audio>
+  <audio id="d2" src="assets/sfx/click-soft.mp3" data-start="11.33" data-duration="0.3" data-media-start="0.06" data-volume="0.35" data-track-index="3"></audio>
+  <audio id="d3" src="assets/sfx/click-soft.mp3" data-start="11.63" data-duration="0.3" data-media-start="0.06" data-volume="0.35" data-track-index="3"></audio>
+  <audio id="d4" src="assets/sfx/click-soft.mp3" data-start="11.93" data-duration="0.3" data-media-start="0.06" data-volume="0.35" data-track-index="3"></audio>
+  <audio id="seal-s" src="assets/sfx/impact-bass-1.mp3" data-start="12.9" data-duration="2.0" data-media-start="0.04" data-volume="0.35" data-track-index="3"></audio>
+  <audio id="dial" src="assets/sfx/pop.mp3" data-start="17.15" data-duration="0.6" data-media-start="0.1" data-volume="0.3" data-track-index="2"></audio>
+  <audio id="w3" src="assets/sfx/whoosh-short.mp3" data-start="18.6" data-duration="0.5" data-media-start="0.05" data-volume="0.25" data-track-index="2"></audio>
+  <audio id="music" src="assets/music-22s.m4a" data-start="0" data-duration="22" data-volume="1" data-track-index="4"></audio>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (id) => document.getElementById(id);
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const C = { navy: "#00307a", blue: "#0081e1", yellow: "#ffd23f", night: "#001a45", white: "#ffffff", pale: "#c9dcf0" };
+  const PIECES = [
+    { id: "tr", c: C.navy, d: "M965,21 L1370,21 Q1397,21 1397,50 L1400,260 L1394,390 L1388,528 L411,528 Q690,275 965,21Z" },
+    { id: "tl", c: C.blue, d: "M21,60 Q21,23 46,23 L378,24 L392,35 Q440,27 501,26 Q420,105 316,185 C260,230 220,285 155,330 Q95,372 37,427 L21,412Z" },
+    { id: "br", c: C.blue, d: "M398,881 Q600,878 800,878 C900,878 960,885 1030,885 C1090,885 1150,880 1215,886 Q1290,894 1400,895 L1400,1385 Q1400,1412 1370,1412 L1150,1415 L1043,1411 L1028,1401 L971,1407 Q690,1140 398,881Z" },
+    { id: "bl", c: C.navy, d: "M37,995 Q95,1048 155,1092 C215,1135 260,1190 316,1236 Q430,1325 521,1414 L55,1415 Q23,1415 23,1385 L21,1160 L29,1002Z" },
+  ];
+
+  // news sheet, 380 x 500, drawn around its own centre (0,0)
+  const ICON = {
+    q: (g) => { const t = el("text", { x: 0, y: 40, "font-size": 300, "font-weight": 800, "text-anchor": "middle", fill: C.blue, "font-family": "Rubik Local" }, g); t.textContent = "?"; },
+    school: (g) => { el("path", { d: "M-110,40 V-60 H-45 V-110 L0,-145 L45,-110 V-60 H110 V40Z", fill: C.blue }, g); [-88, 58].forEach((x) => el("rect", { x, y: -30, width: 30, height: 34, fill: C.white }, g)); el("rect", { x: -20, y: -18, width: 40, height: 58, fill: C.white }, g); el("circle", { cx: 0, cy: -82, r: 16, fill: C.white }, g); },
+    book: (g) => { el("path", { d: "M-8,-105 C-50,-135 -95,-130 -125,-115 V25 C-95,10 -50,5 -8,35Z", fill: C.navy }, g); el("path", { d: "M8,-105 C50,-135 95,-130 125,-115 V25 C95,10 50,5 8,35Z", fill: C.blue }, g); },
+    bars: (g) => { [[-100, 60, C.blue], [-30, 105, C.navy], [40, 160, C.blue]].forEach(([x, h, c]) => el("rect", { x, y: 35 - h, width: 54, height: h, fill: c }, g)); },
+    bag: (g) => { el("path", { d: "M-32,-120 V-135 Q-32,-160 0,-160 Q32,-160 32,-135 V-120", fill: "none", stroke: C.navy, "stroke-width": 14 }, g); el("path", { d: "M-95,40 V-55 Q-95,-125 -25,-125 H25 Q95,-125 95,-55 V40Z", fill: C.blue }, g); el("rect", { x: -62, y: -35, width: 124, height: 58, rx: 10, fill: C.navy }, g); el("rect", { x: -12, y: -18, width: 24, height: 24, fill: C.yellow }, g); },
+  };
+  function sheet(id) {
+    const g = el("g", { id: "s-" + id }, $("sheets"));
+    el("rect", { x: -190, y: -250, width: 380, height: 500, rx: 14, fill: C.white, stroke: C.pale, "stroke-width": 3 }, g);
+    el("rect", { x: -150, y: -215, width: 300, height: 22, fill: C.navy }, g);
+    ICON[id](el("g", {}, g));
+    [85, 125, 165, 205].forEach((y, i) => el("rect", { x: i === 3 ? -20 : -150, y, width: i === 3 ? 170 : 300, height: 14, fill: C.pale }, g));
+  }
+  ["school", "book", "bars", "bag", "q"].forEach(sheet);
+
+  // envelope, 680 x 460
+  const EX = 200, EY = 1130, EW = 680, EH = 460, MX = 540, MY = EY + 270;
+  el("rect", { x: EX, y: EY, width: EW, height: EH, fill: C.navy }, $("env-back"));
+  el("path", { id: "flap-open", d: `M${EX},${EY + 1} L${MX},${EY - 250} L${EX + EW},${EY + 1}Z`, fill: C.navy }, $("env-back"));
+  el("path", { d: `M${EX},${EY} L${MX},${MY} L${EX + EW},${EY} V${EY + EH} H${EX}Z`, fill: C.blue }, $("env-front"));
+  const closed = el("g", { id: "flap-closed" }, $("env-front"));
+  el("path", { d: `M${EX},${EY} H${EX + EW} L${MX},${MY}Z`, fill: C.navy }, closed);
+  const seal = el("g", { id: "seal" }, $("seal-wrap"));
+  el("circle", { cx: MX, cy: MY - 30, r: 122, fill: C.white }, seal);
+  PIECES.forEach((p) => el("path", { d: p.d, fill: p.c, transform: `translate(${MX - 72} ${MY - 102}) scale(${144 / 1421})` }, seal));
+
+  // 1:30 dial
+  const R = 250, TX = 540, TY = 1040;
+  el("circle", { cx: TX, cy: TY, r: R, fill: "none", stroke: "#e3edf8", "stroke-width": 44 }, $("timer"));
+  el("path", { id: "arc", d: `M${TX},${TY - R} A${R},${R} 0 1 1 ${TX - 0.01},${TY - R}`, fill: "none", stroke: C.blue, "stroke-width": 44, pathLength: 1, "stroke-dasharray": "1 1.1", "stroke-dashoffset": 1, opacity: 1 }, $("timer"));
+  const tt = el("text", { id: "clock", x: TX, y: TY + 55, "font-size": 170, "font-weight": 800, "text-anchor": "middle", fill: C.navy, direction: "ltr", "font-family": "Rubik Local" }, $("timer")); tt.textContent = "0:00";
+
+  function fit() {
+    document.querySelectorAll(".hl .ln").forEach((l) => {
+      l.style.display = "inline-block";
+      const w = l.offsetWidth, fs = parseFloat(getComputedStyle(l).fontSize);
+      l.style.display = "";
+      if (w > 900) l.style.fontSize = Math.floor((fs * 900) / w) + "px";
+    });
+  }
+
+  document.fonts.ready.then(() => Promise.all(["700 50px 'Rubik Local'", "800 50px 'Rubik Local'"].map((f) => document.fonts.load(f, "אב 8")))).then(() => {
+    fit();
+    const all = ["#s-school", "#s-book", "#s-bars", "#s-bag", "#s-q"];
+    gsap.set("#h1", { opacity: 1 });
+    gsap.set([...all, "#env-back", "#env-front", "#seal", "#timer", "#logo", "#url"], { opacity: 0 });
+    gsap.set(all, { transformOrigin: "50% 50%" });
+    gsap.set("#s-q", { opacity: 1, x: 540, y: 1010, scale: 1.3, rotation: -4 });
+    gsap.set("#day", { opacity: 1, clipPath: "circle(0px at 540px 1060px)" });
+    gsap.set("#flap-closed", { scaleY: 0, svgOrigin: `${MX} ${EY}` });
+    gsap.set("#seal-wrap", { y: -310 });
+    const lines = (id) => gsap.utils.toArray(id + " .ln");
+    ["#h2", "#h3", "#h4", "#h5", "#h6"].forEach((h) => { gsap.set(h, { opacity: 1 }); gsap.set(lines(h), { opacity: 0 }); });
+    const tl = gsap.timeline({ paused: true });
+    const show = (e, t) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none", immediateRender: false }, t)
+      .fromTo(e, { scale: 0.45 }, { scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, t);
+    const hide = (e, t) => tl.to(e, { scale: 0.45, duration: 0.24, ease: "power2.in" }, t - 0.08).to(e, { opacity: 0, duration: 0.12, ease: "none" }, t + 0.04);
+    const head = (h, t1, t2, out) => { const [a, ...b] = lines(h); show(a, t1); show(b, t2); if (out) hide([a, ...b], out); };
+    const go = (id, t, d, x, y, scale, rotation, ease) => tl.to("#s-" + id, { x, y, scale, rotation, duration: d, ease: ease || "expo.out" }, t);
+
+    // S1 0-3.1  the question, the page tilts
+    tl.to("#s-q", { rotation: 4, duration: 0.5, ease: "back.out(1.6)" }, 1.5);
+    tl.to(lines("#h1"), { scale: 1.07, duration: 0.35, ease: "power2.out" }, 0.5).to(lines("#h1"), { scale: 1, duration: 0.45, ease: "power2.inOut" }, 0.85);
+    hide(lines("#h1"), 2.95);
+
+    // S2 3.1-6.1  one page becomes four
+    tl.to("#s-q", { scale: 0.92, rotation: 0, y: 1080, duration: 0.25, ease: "power2.in" }, 2.95).set("#s-q", { opacity: 0 }, 3.2);
+    [["school", 330, 890, -8], ["book", 750, 870, 7], ["bars", 320, 1290, 6], ["bag", 760, 1280, -6]].forEach(([id, x, y, rot], i) => {
+      tl.set("#s-" + id, { x: 540, y: 1080, scale: 0.92, rotation: 0, opacity: 1 }, 3.2);
+      go(id, 3.2 + i * 0.09, 0.65, x, y, 0.92, rot);
+    });
+    head("#h2", 3.35, 3.95, 5.95);
+
+    // S3 6.1-9.1  the school bag comes forward
+    go("school", 6.1, 0.6, 250, 900, 0.8, -14); go("book", 6.1, 0.6, 830, 890, 0.8, 13); go("bars", 6.1, 0.6, 250, 1260, 0.8, 11);
+    go("bag", 6.1, 0.7, 540, 1060, 1.35, 0);
+    head("#h3", 6.3, 6.95, 8.95);
+
+    // S4 9.1-12.3  daylight, the envelope rises, the pages drop in one by one
+    tl.to("#day", { clipPath: "circle(1250px at 540px 1060px)", duration: 0.55, ease: "power2.inOut" }, 9.05);
+    go("school", 9.1, 0.6, 360, 1010, 0.62, -13, "power3.inOut"); go("book", 9.1, 0.6, 715, 1010, 0.62, 12, "power3.inOut");
+    go("bars", 9.1, 0.6, 455, 980, 0.62, -4, "power3.inOut"); go("bag", 9.1, 0.6, 600, 990, 0.62, 4, "power3.inOut");
+    tl.set(["#env-back", "#env-front"], { opacity: 1 }, 9.3).fromTo(["#env-back", "#env-front"], { y: 1000 }, { y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 9.3);
+    head("#h4", 9.5, 10.1, 12.15);
+    [["school", 440], ["book", 640], ["bars", 500], ["bag", 560]].forEach(([id, x], i) => go(id, 10.7 + i * 0.25, 0.35, x, 1380, 0.58, 0, "power2.in"));
+
+    // S5 12.3-15.2  it closes, and the mark seals it
+    tl.to("#flap-open", { scaleY: 0, svgOrigin: `${MX} ${EY}`, duration: 0.18, ease: "power2.in" }, 12.2);
+    tl.to("#flap-closed", { scaleY: 1, duration: 0.24, ease: "power2.out" }, 12.38);
+    tl.set(all, { opacity: 0 }, 12.64);
+    tl.to(["#env-back", "#env-front"], { y: -310, duration: 0.45, ease: "power3.out" }, 12.2);
+    tl.to(["#s-school", "#s-book", "#s-bars", "#s-bag"], { y: 1380 - 310, duration: 0.45, ease: "power3.out" }, 12.2);
+    tl.set("#seal", { opacity: 1 }, 12.72).fromTo("#seal", { scale: 2.1, svgOrigin: `${MX} ${MY - 30}` }, { scale: 1, duration: 0.2, ease: "power3.in", immediateRender: false }, 12.72);
+    head("#h5", 12.5, 13.1, 15.1);
+
+    // S6 15.2-18.5  the seal opens into a 1:30 dial
+    tl.to(["#env-back", "#env-front"], { y: 1000, duration: 0.45, ease: "power3.in" }, 15.1);
+    tl.to("#seal", { scale: 1.9, opacity: 0, duration: 0.25, ease: "power2.in" }, 15.35);
+    tl.fromTo("#timer", { scale: 0.45, svgOrigin: `${TX} ${TY}` }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 15.5).to("#timer", { opacity: 1, duration: 0.12 }, 15.5);
+    const c = { v: 0 }, clock = $("clock"), arc = $("arc");
+    tl.fromTo(c, { v: 0 }, { v: 90, duration: 1.5, ease: "power2.inOut", immediateRender: false, onUpdate: () => {
+      const n = Math.round(c.v); clock.textContent = Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+      arc.setAttribute("stroke-dashoffset", 1 - c.v / 90);
+    } }, 15.7);
+    head("#h6", 15.5, 16.3, 18.4);
+
+    // S7 18.5-22  logo only, no date-bound text, so the film can run every week
+    tl.to("#timer", { scale: 0.45, opacity: 0, duration: 0.3, ease: "power2.in" }, 18.4);
+    show("#logo", 18.65); show("#url", 19.3);
+    tl.set({}, {}, 22);
+    (window.__timelines = window.__timelines || {})["main"] = tl;
+  });
+})();
+</script>
+</body>
+</html>

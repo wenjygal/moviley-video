@@ -1,0 +1,13 @@
+{
+  "name": "moviley-hinuch",
+  "owner": {
+    "name": "מובילי חינוך"
+  },
+  "plugins": [
+    {
+      "name": "moviley-video",
+      "source": "./plugins/moviley-video",
+      "description": "סרטונים אנכיים קצרים למובילי חינוך, מטקסט או מנתון, בלי להצטלם"
+    }
+  ]
+}

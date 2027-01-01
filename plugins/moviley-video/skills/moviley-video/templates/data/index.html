@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>אמון ההורים</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Rubik Local"; font-weight: 700; font-display: block; src: url("assets/fonts/rubik-hebrew-700.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik Local"; font-weight: 800; font-display: block; src: url("assets/fonts/rubik-hebrew-800.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik Local"; font-weight: 700; font-display: block; src: url("assets/fonts/rubik-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Rubik Local"; font-weight: 800; font-display: block; src: url("assets/fonts/rubik-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --night:#001a45; --navy:#00307a; --blue:#0081e1; --yellow:#ffd23f; --white:#ffffff; }
+body { margin: 0; background: var(--night); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); font-family: "Rubik Local", sans-serif; }
+.clip, #day { position: absolute; inset: 0; }
+#day { background: var(--white); opacity: 0; }
+#gfx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+/* text column stays inside x 192-888, y 288-1248 (Reels/TikTok/Shorts safe area) */
+.hl { position: absolute; left: 90px; top: 262px; width: 900px; text-align: center; direction: rtl; color: var(--white); font-weight: 800; font-size: 150px; line-height: 1.12; opacity: 0; }
+.ln { display: block; white-space: nowrap; }
+.y { color: var(--yellow); }
+.b { color: var(--blue); }
+.light { color: var(--navy); }
+.num { font-size: 170px; line-height: 1; direction: ltr; font-variant-numeric: tabular-nums; }
+.sub { font-size: 90px; line-height: 1.16; }
+.kick { font-size: 64px; font-weight: 700; margin-bottom: 18px; }
+.prop { font-size: 130px; }
+#source { position: absolute; left: 192px; top: 655px; width: 696px; text-align: center; color: var(--white); font-weight: 700; font-size: 36px; opacity: 0; }
+#end { position: absolute; left: 160px; top: 640px; width: 760px; text-align: center; }
+#end img { width: 700px; display: block; margin: 0 auto; }
+#url { margin-top: 70px; font-size: 50px; font-weight: 700; color: var(--navy); direction: ltr; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="29">
+  <div id="stage" class="clip" data-start="0" data-duration="29" data-track-index="0">
+    <div id="day"></div>
+    <svg id="gfx" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs id="defs"></defs>
+      <g id="building"></g>
+      <g id="rest"></g>
+      <g id="broken"></g>
+      <g id="slots"></g>
+      <g id="mark"></g>
+    </svg>
+    <div class="hl" id="h1"><div class="ln">אתם סומכים על</div><div class="ln y">משרד החינוך?</div></div>
+    <div class="hl" id="h2" style="top:225px"><div class="ln num y" id="num">3.0%</div><div class="ln sub">מההורים לא נותנים אמון</div><div class="ln sub">במשרד החינוך</div></div>
+    <div class="hl" id="h3"><div class="ln">זו לא תקלה נקודתית.</div><div class="ln y">זה משבר אמון</div></div>
+    <div class="hl light" id="p1"><div class="ln kick b">מה אנחנו מציעים?</div><div class="ln prop">תוכנית חינוך לאומית</div><div class="ln prop">לעשור הקרוב</div></div>
+    <div class="hl light" id="p2"><div class="ln kick b">מה אנחנו מציעים?</div><div class="ln prop">מועצה לאומית לחינוך,</div><div class="ln prop">מקצועית ועצמאית</div></div>
+    <div class="hl light" id="p3"><div class="ln kick b">מה אנחנו מציעים?</div><div class="ln prop">יעדים לאומיים</div><div class="ln prop">ומדדים מחייבים</div></div>
+    <div class="hl light" id="p4"><div class="ln kick b">מה אנחנו מציעים?</div><div class="ln prop">לוח נתונים לאומי,</div><div class="ln prop">פתוח לציבור</div></div>
+    <div class="hl light" id="h5"><div class="ln">לחדש את החוזה</div><div class="ln b">בין המדינה לילדיה</div></div>
+    <div id="source">סקר ההורים הארצי 2026 · 1,468 משיבים</div>
+    <div id="end"><img id="logo" src="assets/logo-full.png" alt="מובילי חינוך" /><div id="url">movileyhinuch.org.il</div></div>
+  </div>
+  <audio id="s1" src="assets/sfx/click-soft.mp3" data-start="1.5" data-duration="0.3" data-media-start="0.06" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="s2" src="assets/sfx/click-soft.mp3" data-start="2.1" data-duration="0.3" data-media-start="0.06" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="s3" src="assets/sfx/click-soft.mp3" data-start="2.7" data-duration="0.3" data-media-start="0.06" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="hit" src="assets/sfx/impact-bass-1.mp3" data-start="8.35" data-duration="2.0" data-media-start="0.04" data-volume="0.50" data-track-index="2"></audio>
+  <audio id="day-s" src="assets/sfx/whoosh-cinematic.mp3" data-start="11.4" data-duration="3.4" data-media-start="1.95" data-volume="0.28" data-track-index="2"></audio>
+  <audio id="l1" src="assets/sfx/pop.mp3" data-start="12.25" data-duration="0.6" data-media-start="0.1" data-volume="0.28" data-track-index="3"></audio>
+  <audio id="l2" src="assets/sfx/pop.mp3" data-start="14.5" data-duration="0.6" data-media-start="0.1" data-volume="0.28" data-track-index="3"></audio>
+  <audio id="l3" src="assets/sfx/pop.mp3" data-start="16.9" data-duration="0.6" data-media-start="0.1" data-volume="0.28" data-track-index="3"></audio>
+  <audio id="l4" src="assets/sfx/pop.mp3" data-start="19.3" data-duration="0.6" data-media-start="0.1" data-volume="0.28" data-track-index="3"></audio>
+  <audio id="out-s" src="assets/sfx/whoosh-short.mp3" data-start="25.2" data-duration="0.5" data-media-start="0.05" data-volume="0.25" data-track-index="2"></audio>
+  <audio id="music" src="assets/music-29s.m4a" data-start="0" data-duration="29" data-volume="1" data-track-index="4"></audio>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (id) => document.getElementById(id);
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const C = { navy: "#00307a", blue: "#0081e1", yellow: "#ffd23f", night: "#001a45", white: "#ffffff" };
+  // Square that holds the building and, later, the logo mark
+  const X = 220, Y = 800, S = 640, K = S / 1421;
+  // The four logo pieces, traced from ASSETS/logo-mark.png (1421 px square)
+  const PIECES = [
+    { id: "tr", c: C.navy, d: "M965,21 L1370,21 Q1397,21 1397,50 L1400,260 L1394,390 L1388,528 L411,528 Q690,275 965,21Z" },
+    { id: "tl", c: C.blue, d: "M21,60 Q21,23 46,23 L378,24 L392,35 Q440,27 501,26 Q420,105 316,185 C260,230 220,285 155,330 Q95,372 37,427 L21,412Z" },
+    { id: "br", c: C.blue, d: "M398,881 Q600,878 800,878 C900,878 960,885 1030,885 C1090,885 1150,880 1215,886 Q1290,894 1400,895 L1400,1385 Q1400,1412 1370,1412 L1150,1415 L1043,1411 L1028,1401 L971,1407 Q690,1140 398,881Z" },
+    { id: "bl", c: C.navy, d: "M37,995 Q95,1048 155,1092 C215,1135 260,1190 316,1236 Q430,1325 521,1414 L55,1415 Q23,1415 23,1385 L21,1160 L29,1002Z" },
+  ];
+  // 100 windows = 100%. 14.2 stay lit: 14 whole windows and a fifth of another.
+  const LIT = new Set([3, 17, 21, 28, 36, 42, 49, 55, 60, 74, 78, 83, 91, 96]), PART = 67;
+  const CELL = 60, PAD = 20, WW = 38, WH = 43;
+  function facade(parent, dark, cls) {
+    el("rect", { x: X, y: Y, width: S, height: S, fill: C.blue }, parent);
+    for (let i = 0; i < 100; i++) {
+      const wx = X + PAD + (i % 10) * CELL + 11, wy = Y + PAD + Math.floor(i / 10) * CELL + 8;
+      el("rect", { x: wx, y: wy, width: WW, height: WH, fill: dark ? C.navy : C.yellow, class: cls || "" }, parent);
+      if (dark && LIT.has(i)) el("rect", { x: wx, y: wy, width: WW, height: WH, fill: C.yellow }, parent);
+      if (dark && i === PART) el("rect", { x: wx, y: wy, width: WW * 0.2, height: WH, fill: C.yellow }, parent);
+    }
+  }
+  function sign(parent) {
+    el("rect", { x: X - 18, y: Y - 58, width: S + 36, height: 58, fill: C.white }, parent);
+    const t = el("text", { x: 540, y: Y - 16, fill: C.navy, "font-size": 40, "font-weight": 800, "text-anchor": "middle", direction: "rtl", "font-family": "Rubik Local" }, parent);
+    t.textContent = "משרד החינוך";
+  }
+  facade($("building"), false);
+  const panes = [];
+  for (let i = 0; i < 100; i++) {
+    if (LIT.has(i)) continue;
+    const wx = X + PAD + (i % 10) * CELL + 11, wy = Y + PAD + Math.floor(i / 10) * CELL + 8;
+    const part = i === PART ? WW * 0.2 : 0;
+    panes.push(el("rect", { x: wx + part, y: wy, width: WW - part, height: WH, fill: C.navy, opacity: 0 }, $("building")));
+  }
+  // fixed shuffle: same order on every render
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = panes.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [panes[i], panes[j]] = [panes[j], panes[i]]; }
+  sign(el("g", { id: "b-sign" }, $("building")));
+
+  // what falls away when the building breaks: everything outside the four pieces
+  const mk = el("mask", { id: "gap", maskUnits: "userSpaceOnUse", x: X, y: Y, width: S, height: S }, $("defs"));
+  el("rect", { x: X, y: Y, width: S, height: S, fill: "#fff" }, mk);
+  PIECES.forEach((p) => el("path", { d: p.d, transform: `translate(${X} ${Y}) scale(${K})`, fill: "#000", stroke: "#000", "stroke-width": 70 }, mk));
+  facade(el("g", { mask: "url(#gap)" }, $("rest")), true);
+
+  PIECES.forEach((p) => {
+    const cp = el("clipPath", { id: "c-" + p.id }, $("defs"));
+    el("path", { d: p.d, transform: `translate(${X} ${Y}) scale(${K})` }, cp);
+    const g = el("g", { id: "k-" + p.id }, $("broken"));
+    facade(el("g", { "clip-path": `url(#c-${p.id})` }, g), true);
+    const s = el("g", { id: "s-" + p.id }, $("slots"));
+    el("path", { d: p.d, transform: `translate(${X} ${Y}) scale(${K})`, fill: "#e3edf8" }, s);
+    const m = el("g", { id: "m-" + p.id }, $("mark"));
+    el("path", { d: p.d, transform: `translate(${X} ${Y}) scale(${K})`, fill: p.c }, m);
+  });
+  sign(el("g", { id: "k-sign" }, $("broken")));
+
+  function fit() {
+    document.querySelectorAll(".hl .ln").forEach((l) => {
+      l.style.display = "inline-block";
+      const w = l.offsetWidth, fs = parseFloat(getComputedStyle(l).fontSize);
+      l.style.display = "";
+      if (w > 900) l.style.fontSize = Math.floor((fs * 900) / w) + "px";
+    });
+  }
+
+  document.fonts.ready.then(() => Promise.all(["700 50px 'Rubik Local'", "800 50px 'Rubik Local'"].map((f) => document.fonts.load(f, "אב 8")))).then(() => {
+    fit();
+    const op = (t, o) => gsap.set(t, { opacity: o });
+    op("#h1", 1);
+    op(["#rest", "#broken", "#slots", "#m-tr", "#m-tl", "#m-br", "#m-bl", "#url", "#logo"], 0);
+    gsap.set("#day", { opacity: 1, clipPath: "circle(0px at 540px 1120px)" });
+    const tl = gsap.timeline({ paused: true });
+    const lines = (id) => gsap.utils.toArray(id + " .ln");
+    gsap.set(["#h2", "#h3", "#h5", "#p1", "#p2", "#p3", "#p4"], { opacity: 1 });
+    ["#h2", "#h3", "#h5", "#p1", "#p2", "#p3", "#p4"].forEach((h) => op(lines(h), 0));
+    const show = (e, t) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none", immediateRender: false }, t)
+      .fromTo(e, { scale: 0.45 }, { scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, t);
+    const hide = (e, t) => tl.to(e, { scale: 0.45, duration: 0.24, ease: "power2.in" }, t - 0.08).to(e, { opacity: 0, duration: 0.12, ease: "none" }, t + 0.04);
+
+    // S1 0-3.2  question; three windows go dark, one by one
+    [1.5, 2.1, 2.7].forEach((t, i) => tl.to(panes[i], { opacity: 1, duration: 0.07, ease: "none" }, t));
+    tl.to(lines("#h1"), { scale: 1.07, duration: 0.35, ease: "power2.out" }, 0.5).to(lines("#h1"), { scale: 1, duration: 0.45, ease: "power2.inOut" }, 0.85);
+    hide(lines("#h1"), 3.0);
+
+    // S2 3.2-8.2  the other windows follow while the number counts
+    const A = 3.5, D = 2.6, N = panes.length;
+    const c = { v: 3 }, num = $("num");
+    show("#num", 3.2);
+    tl.fromTo(c, { v: 3 }, { v: 85.8, duration: D, ease: "sine.inOut", immediateRender: false, onUpdate: () => { num.textContent = c.v.toFixed(1) + "%"; } }, A);
+    for (let i = 3; i < N; i++) {
+      const q = (i - 3) / (N - 4);                       // same curve as the counter
+      tl.to(panes[i], { opacity: 1, duration: 0.07, ease: "none" }, A + (Math.acos(1 - 2 * q) / Math.PI) * D);
+    }
+    show(lines("#h2")[1], 3.7); show(lines("#h2")[2], 4.1);
+    tl.to("#source", { opacity: 1, duration: 0.25 }, 5.3);
+    hide(["#source", ...lines("#h2")], 8.1);
+
+    // S3 8.2-11.4  the building breaks into the four pieces of the mark
+    const B = 8.35;
+    tl.set("#building", { opacity: 0 }, B).set(["#rest", "#broken"], { opacity: 1 }, B);
+    tl.to("#rest", { y: 1300, rotation: 5, svgOrigin: "540 1120", duration: 0.8, ease: "power2.in" }, B);
+    const off = { tr: [46, -14, 7, "737 923"], tl: [-56, 4, -11, "294 874"], br: [40, 26, -6, "712 1317"], bl: [-50, 30, 12, "306 1354"] };
+    for (const k in off) tl.to("#k-" + k, { x: off[k][0], y: off[k][1], rotation: off[k][2], svgOrigin: off[k][3], duration: 0.7, ease: "expo.out" }, B);
+    tl.to("#k-sign", { y: 316, rotation: -9, x: -6, svgOrigin: "540 770", duration: 0.6, ease: "bounce.out" }, B + 0.1);
+    show(lines("#h3")[0], 8.85); show(lines("#h3")[1], 9.75);
+    hide(lines("#h3"), 11.3);
+
+    // S4 11.4-21.4  daylight opens from the crack; each piece returns with one proposal
+    tl.to("#k-sign", { y: 1500, rotation: -24, duration: 0.5, ease: "power2.in" }, 11.2);
+    tl.to("#day", { clipPath: "circle(1250px at 540px 1120px)", duration: 0.6, ease: "power2.inOut" }, 11.4);
+    for (const k in off) tl.to("#k-" + k, { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "power2.inOut" }, 11.4);
+    tl.to("#slots", { opacity: 1, duration: 0.25 }, 11.75).set(["#broken", "#rest"], { opacity: 0 }, 12.0);
+    const from = { tr: [420, -60], tl: [-420, -60], br: [420, 60], bl: [-420, 60] };
+    const back = (k, t) => { tl.set("#m-" + k, { opacity: 1 }, t); tl.fromTo("#m-" + k, { x: from[k][0] * 2, y: from[k][1] * 2 }, { x: 0, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t); };
+    show(lines("#p1")[0], 11.8);
+    [["#p1", "tr", 12.05], ["#p2", "tl", 14.3], ["#p3", "br", 16.7], ["#p4", "bl", 19.1]].forEach(([p, k, t], i, all) => {
+      const [kick, a, b] = lines(p);
+      if (i) tl.set(kick, { opacity: 1 }, t - 0.1).set(lines(all[i - 1][0])[0], { opacity: 0 }, t - 0.1);
+      show([a, b], t); back(k, t + 0.05);
+      if (i < 3) hide([a, b], all[i + 1][2] - 0.18);
+    });
+    hide(lines("#p4"), 21.35);
+
+    // S5 21.4-25.2  the whole mark
+    tl.set("#slots", { opacity: 0 }, 21.4);
+    tl.fromTo("#mark", { scale: 1, svgOrigin: `540 ${Y + 717.5 * K}` }, { scale: 1.07, duration: 0.18, ease: "power2.out", immediateRender: false }, 21.5).to("#mark", { scale: 1, duration: 0.5, ease: "power3.out" }, 21.68);
+    show(lines("#h5")[0], 21.6); show(lines("#h5")[1], 22.5);
+    hide(lines("#h5"), 25.0);
+
+    // S6 25.2-29  the mark shrinks into its place in the logo (logo-full.png, LW x LH px, shown 700 wide)
+    const q = 700 / 902, sc = (331 * q) / (1379 * K);
+    const cx = 190 + 730.5 * q, cy = 640 + 207.5 * q;   // centre of the mark inside the logo
+    tl.to("#mark", { x: cx - 540, y: cy - (Y + 717.5 * K), scale: sc, svgOrigin: `540 ${Y + 717.5 * K}`, duration: 0.6, ease: "power3.inOut" }, 25.15);
+    tl.set("#logo", { opacity: 1 }, 25.7).fromTo("#logo", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut", immediateRender: false }, 25.7);
+    tl.to("#mark", { opacity: 0, duration: 0.1 }, 26.3);
+    show("#url", 26.4);
+    tl.set({}, {}, 29);
+    (window.__timelines = window.__timelines || {})["main"] = tl;
+  });
+})();
+</script>
+</body>
+</html>
